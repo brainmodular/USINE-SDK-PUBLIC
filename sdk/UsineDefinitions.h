@@ -540,7 +540,7 @@ using TParamType = enum TParamType : int32_t
     ptIpAddress,            ///< Designed to display IP addresses X.X.X.X
     ptSmpte,                ///< Designed to Display SMPTE code HH:MM:SS:FF
     ptMidiNoteFader,        ///< MIDI note number in the Range 0..127
-    ptPointerBitMap,        ///< Video or Bitmap parameters
+    ptPointerBitMap,        ///< Video or Bitmap parameters: the event holds data of Usine (frame, tick, generation), use the frame functions
     ptPointer,              ///< General purpose pointer
     ptRightLed,             ///< Switch with a led on the right
     ptChooseFolder,         ///< Choose folder dialog box

@@ -1048,7 +1048,8 @@ public:
 	/// @note The structure is filled by this function: it needs no sdkGetNewFrame before.
 	/// @note The frame is valid until onProcessVideo returns (see the lifetime of the frames above), and it belongs
 	/// to the module that sends it: read its pixels, never write them, never release it.
-	/// When the input receives no picture, Valid is FALSE, Width and Height are 0 and Pixels is nullptr.
+	/// When the input receives no picture, Valid is FALSE, Width and Height are 0 and Pixels is nullptr; so it is when
+	/// Usine has handed the frame sent out again since (to its sender or to another module), never another picture.
     void sdkGetInputFrame(const int numInput, const TUsineFramePtr frame) const
     {
         m_masterInfo->GetInputFrame(m_moduleInfo, numInput, frame);
@@ -1113,7 +1114,10 @@ public:
 
     /// Apply a dimmer in the range [0..1] to a frame
 	/// @param frame ptr to a @ref TUsineFrame
-	/// @param dimmer The dimmer value in the range [0..1]. 0 means no dimming, 1 means full dimming.
+	/// @param dimmer The dimmer value in the range [0..1]: 1 leaves the frame as it is, 0 makes it black.
+	/// @note On an input frame (sdkGetInputFrame), which other modules read too, the dimmer goes to a copy of the
+	/// module's own: frame then points to the copy (Pixels changes), and sdkGetInputFrame gives the copy until the
+	/// end of onProcessVideo.
     void sdkSetDimmerFrame(const TUsineFramePtr frame, const float dimmer) const
     {
         m_masterInfo->SetDimmerFrame(m_moduleInfo, dimmer, frame);

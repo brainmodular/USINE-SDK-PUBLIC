@@ -243,6 +243,8 @@ A `TUsineFrame` and its `Pixels` are valid only during the call of `onProcessVid
 - **Test the size** before reading or writing the pixels. An input that receives no picture gives `Valid = FALSE`, `Width = Height = 0` and `Pixels = nullptr`. A new frame whose allocation failed has a size of 0 x 0. `sdkGetFramePixel` and `sdkSetFramePixel` check nothing.
 - A new frame may be one that Usine used before: **its pixels are not cleared**. Write all of them, or clear it with `sdkClearFrame`.
 - Once a frame is set with `sdkSetOutputFrame`, the next modules and the video outputs read it: do not change its pixels any more, take a new frame for the next picture. A frame of 0 x 0 pixels tells them that there is no picture.
+- An input whose frame Usine has handed out again since it was sent (to the module that sent it or to another one) comes as an input without picture (`Valid = FALSE`, 0 x 0), never as the picture of another module.
+- **The event of a video parameter** (`ptPointerBitMap`, and the video inlets and outlets) holds data of Usine: the frame, the tick of its sending and its generation, which tells the frame sent from the same frame handed out again. Its size and its values are not part of the SDK and change between versions of Usine: read and write the frames with `sdkGetInputFrame`, `sdkSetOutputFrame` and the frame functions, never through the size or the values of the event.
 
 Keeping the previous frame, for a frame difference or a feedback:
 

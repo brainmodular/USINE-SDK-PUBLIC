@@ -246,7 +246,7 @@ Parameter types determine how a parameter appears and behaves.
 | `ptIpAddress` | IP address field |
 | `ptSmpte` | SMPTE timecode |
 | `ptMidiNoteFader` | MIDI note fader |
-| `ptPointerBitMap` | Bitmap pointer |
+| `ptPointerBitMap` | Video or bitmap: its event holds data of Usine, read the frames with the frame functions (see [[sdk/user-module-base#Video frames\|Video frames]]) |
 | `ptPointer` | Raw typed pointer |
 | `ptRightLed` | LED indicator (right side) |
 | `ptLeftLed` | LED indicator (left side) |
