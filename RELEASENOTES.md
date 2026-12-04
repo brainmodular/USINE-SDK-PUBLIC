@@ -29,6 +29,7 @@ The SDK did not say how long a `TUsineFrame` stays valid, and the VideoDimmer ex
 - A new frame may be one that Usine used before: its pixels are not cleared. Write all of them, or clear it with `sdkClearFrame`.
 - Once a frame is set with `sdkSetOutputFrame`, the next modules and the video outputs read it: do not change its pixels any more. A frame of 0 x 0 pixels tells them that there is no picture.
 - `sdkGetInputFrame` fills the structure: it needs no `sdkGetNewFrame` before, contrary to what its documentation said.
+- Documented after the publication, the version does not change: an input whose frame Usine has handed out again since it was sent (to its sender or to another module) comes as an input without picture, never as the picture of another module; the event of a video parameter (`ptPointerBitMap`) holds data of Usine whose size and values change between versions, so read and write the frames with the frame functions only; `sdkSetDimmerFrame` leaves the frame as it is at 1 and makes it black at 0 (its comment said the opposite), and on an input frame it dims a copy of the module's own.
 
 ### Examples and documentation
 
